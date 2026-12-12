@@ -1,0 +1,83 @@
+# Client for nrp-rustfs#4: runs MinIO's warp S3 benchmark against the three test
+# servers in bench/servers.yaml, test by test, so each server is measured from the
+# same pod and node, close together in time. Results go to the pod log.
+#
+#   kubectl apply -f bench/bench-job.yaml
+#   kubectl logs -n boettiger-lab job/rustfs-bench -f
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: rustfs-bench
+  namespace: boettiger-lab
+spec:
+  backoffLimit: 0
+  ttlSecondsAfterFinished: 86400
+  template:
+    metadata:
+      labels: {app: rustfs-bench-client}
+    spec:
+      restartPolicy: Never
+      affinity:
+        nodeAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+            nodeSelectorTerms:
+            - matchExpressions:
+              - {key: topology.kubernetes.io/zone, operator: In, values: [fullerton]}
+              - {key: feature.node.kubernetes.io/pci-10de.present, operator: NotIn, values: ["true"]}
+        # Not on a server's node, so the client does not compete with a server for CPU.
+        podAntiAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+          - labelSelector:
+              matchLabels: {app.kubernetes.io/part-of: rustfs-bench}
+            topologyKey: kubernetes.io/hostname
+      initContainers:
+      - name: warp
+        image: minio/warp:v1.3.1@sha256:72ae1b02216b51bd102b73a6923b597c092a5acc7a655c936c2f31bee897a7c5
+        command: ["/bin/sh", "-c", "cp /warp /tools/warp"]
+        volumeMounts: [{name: tools, mountPath: /tools}]
+        resources:
+          requests: {cpu: 100m, memory: 64Mi}
+          limits: {cpu: 100m, memory: 64Mi}
+      containers:
+      - name: bench
+        image: alpine:3.22
+        command: ["/bin/sh", "-c"]
+        args:
+        - |
+          set -u
+          W=/tools/warp
+          echo "client node: $NODE"
+          run() {  # run <label> <warp args...>
+            label=$1; shift
+            for t in rb-single rb-site rb-spread; do
+              echo; echo "=== $label | $t | $(date -u +%H:%M:%S)"
+              $W "$@" --host "$t.boettiger-lab.svc.cluster.local:80" \
+                --access-key "$AK" --secret-key "$SK" --region us-east-1 \
+                --bucket "bench-$(echo $label | tr -c 'a-z0-9\n' '-')" --duration 30s 2>&1
+            done
+          }
+          run get4k-c1    get --obj.size 4KiB  --objects 1000 --concurrent 1
+          run get4k-c8    get --obj.size 4KiB  --objects 1000 --concurrent 8
+          run get4k-c32   get --obj.size 4KiB  --objects 1000 --concurrent 32
+          run get4k-c64   get --obj.size 4KiB  --objects 1000 --concurrent 64
+          run get64k-c32  get --obj.size 64KiB --objects 500  --concurrent 32
+          run get4m-c8    get --obj.size 4MiB  --objects 50   --concurrent 8
+          run range4m-c1  get --obj.size 4MiB  --objects 50   --concurrent 1 --range
+          run put4k-c8    put --obj.size 4KiB  --concurrent 8
+          run put4m-c1    put --obj.size 4MiB  --concurrent 1
+          run put4m-c16   put --obj.size 4MiB  --concurrent 16
+          echo; echo "done $(date -u +%H:%M:%S)"
+        env:
+        - name: NODE
+          valueFrom: {fieldRef: {fieldPath: spec.nodeName}}
+        - name: AK
+          valueFrom: {secretKeyRef: {name: rustfs-bench-credentials, key: RUSTFS_ACCESS_KEY}}
+        - name: SK
+          valueFrom: {secretKeyRef: {name: rustfs-bench-credentials, key: RUSTFS_SECRET_KEY}}
+        volumeMounts: [{name: tools, mountPath: /tools}]
+        resources:
+          requests: {cpu: "4", memory: 2Gi}
+          limits: {cpu: "4", memory: 2Gi}
+      volumes:
+      - name: tools
+        emptyDir: {}
