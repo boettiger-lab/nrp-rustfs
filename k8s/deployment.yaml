@@ -19,6 +19,8 @@ spec:
     metadata:
       labels:
         k8s-app: rustfs
+        # Lets rustfs-s3 and rustfs-console select this pod and not the new drives (#4).
+        app.kubernetes.io/name: rustfs-single
     spec:
       # Pin to us-west region to co-locate with the rook-ceph-block PVC,
       # and avoid GPU nodes.
