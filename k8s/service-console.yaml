@@ -6,8 +6,8 @@ metadata:
 spec:
   selector:
     k8s-app: rustfs
-    # The single-drive pod until cutover to the four drives (#4).
-    app.kubernetes.io/name: rustfs-single
+    # The four drives since cutover on 2026-12-12 (#4).
+    app.kubernetes.io/name: rustfs-dist
   ports:
     - name: console
       port: 80
