@@ -8,6 +8,8 @@ Measures what running rustfs on several pods costs, for issue #4. Three test ser
 
 All three run rustfs 1.0.7 with the live env and resources and a 20Gi `rook-ceph-block` volume per pod. Parity is rustfs's default for 4 drives (not set).
 
+Second round: `gen-deployments.py` writes `deployments.yaml`, the planned production layout (four Deployments `rd-0` … `rd-3` in `sdsu-rci`, one 250Gi drive each), benchmarked by `bench-rd-job.yaml` (`results-rd.txt`) and put through pod loss by `run-failover-rd.sh <drive> delete|move` (`failover-rd-*.txt`).
+
 ## Files
 
 - `gen-servers.py` writes `servers.yaml` (StatefulSets and Services). The servers read their admin keys from Secret `rustfs-bench-credentials`, made by hand with random values (below).
