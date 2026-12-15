@@ -1,0 +1,191 @@
+client node: rci-tide-cpu-05.sdsu.edu
+
+=== get4k-c1 | rd | 17:50:44
+
+Report: GET. Concurrency: 1. Ran: 27s
+ * Average: 1.74 MiB/s, 445.40 obj/s
+ * Reqs: Avg: 2.3ms, 50%: 2.1ms, 90%: 3.0ms, 99%: 6.8ms, Fastest: 1.5ms, Slowest: 15.7ms, StdDev: 0.9ms
+ * TTFB: Avg: 2ms, Best: 1ms, 25th: 2ms, Median: 2ms, 75th: 2ms, 90th: 3ms, 99th: 7ms, Worst: 16ms StdDev: 1ms
+
+Throughput, split into 27 x 1s:
+ * Fastest: 1924.9KiB/s, 481.22 obj/s
+ * 50% Median: 1788.6KiB/s, 447.15 obj/s
+ * Slowest: 1518.7KiB/s, 379.68 obj/s
+
+──────────────────────────────────
+
+Skipping PUT too few samples. Longer benchmark run required for reliable results.
+
+
+
+warp: <ERROR> The service is unavailable. Please retry. 
+
+warp: <ERROR> The service is unavailable. Please retry. 
+
+warp: <ERROR> The service is unavailable. Please retry. 
+
+warp: <ERROR> The service is unavailable. Please retry. 
+
+warp: <ERROR> The service is unavailable. Please retry. 
+
+warp: <ERROR> The service is unavailable. Please retry. 
+
+warp: <ERROR> The service is unavailable. Please retry. 
+
+warp: <ERROR> The service is unavailable. Please retry. 
+
+warp: <ERROR> The service is unavailable. Please retry. 
+
+warp: <ERROR> The service is unavailable. Please retry. 
+
+warp: <ERROR> The service is unavailable. Please retry. 
+
+warp: <ERROR> The service is unavailable. Please retry. 
+
+warp: <ERROR> The service is unavailable. Please retry. 
+
+warp: <ERROR> The service is unavailable. Please retry. 
+
+warp: <ERROR> The service is unavailable. Please retry. 
+
+warp: <ERROR> The service is unavailable. Please retry. 
+
+
+=== get4k-c8 | rd | 17:56:57
+
+Report: GET. Concurrency: 8. Ran: 27s
+ * Average: 8.87 MiB/s, 2270.39 obj/s
+ * Reqs: Avg: 3.8ms, 50%: 3.4ms, 90%: 5.3ms, 99%: 11.6ms, Fastest: 1.4ms, Slowest: 43.3ms, StdDev: 1.9ms
+ * TTFB: Avg: 4ms, Best: 1ms, 25th: 3ms, Median: 3ms, 75th: 4ms, 90th: 5ms, 99th: 12ms, Worst: 43ms StdDev: 2ms
+
+Throughput, split into 27 x 1s:
+ * Fastest: 9.4MiB/s, 2394.88 obj/s
+ * 50% Median: 8.9MiB/s, 2290.28 obj/s
+ * Slowest: 7.4MiB/s, 1901.65 obj/s
+
+
+
+=== get4k-c32 | rd | 17:59:48
+
+Report: GET. Concurrency: 32. Ran: 27s
+ * Average: 11.40 MiB/s, 2919.30 obj/s
+ * Reqs: Avg: 11.2ms, 50%: 10.3ms, 90%: 17.5ms, 99%: 26.4ms, Fastest: 1.4ms, Slowest: 220.7ms, StdDev: 5.2ms
+ * TTFB: Avg: 11ms, Best: 1ms, 25th: 8ms, Median: 10ms, 75th: 14ms, 90th: 17ms, 99th: 26ms, Worst: 221ms StdDev: 5ms
+
+Throughput, split into 27 x 1s:
+ * Fastest: 12.2MiB/s, 3115.33 obj/s
+ * 50% Median: 11.5MiB/s, 2951.05 obj/s
+ * Slowest: 9.6MiB/s, 2463.24 obj/s
+
+
+
+=== get4k-c64 | rd | 18:02:53
+
+Report: GET. Concurrency: 64. Ran: 27s
+ * Average: 12.30 MiB/s, 3148.77 obj/s
+ * Reqs: Avg: 20.2ms, 50%: 19.3ms, 90%: 30.5ms, 99%: 41.3ms, Fastest: 2.8ms, Slowest: 62.5ms, StdDev: 7.7ms
+ * TTFB: Avg: 20ms, Best: 3ms, 25th: 14ms, Median: 19ms, 75th: 25ms, 90th: 31ms, 99th: 41ms, Worst: 63ms StdDev: 8ms
+
+Throughput, split into 27 x 1s:
+ * Fastest: 13.1MiB/s, 3344.26 obj/s
+ * 50% Median: 12.3MiB/s, 3154.37 obj/s
+ * Slowest: 11.6MiB/s, 2962.01 obj/s
+
+
+
+=== get64k-c32 | rd | 18:05:41
+
+Report: GET. Concurrency: 32. Ran: 27s
+ * Average: 149.49 MiB/s, 2391.85 obj/s
+ * Reqs: Avg: 13.3ms, 50%: 12.7ms, 90%: 19.8ms, 99%: 32.1ms, Fastest: 2.2ms, Slowest: 54.5ms, StdDev: 5.4ms
+ * TTFB: Avg: 13ms, Best: 2ms, 25th: 10ms, Median: 13ms, 75th: 16ms, 90th: 20ms, 99th: 32ms, Worst: 54ms StdDev: 5ms
+
+Throughput, split into 27 x 1s:
+ * Fastest: 159.3MiB/s, 2548.39 obj/s
+ * 50% Median: 150.1MiB/s, 2401.23 obj/s
+ * Slowest: 141.6MiB/s, 2265.29 obj/s
+
+
+
+=== get4m-c8 | rd | 18:07:32
+
+Report: GET. Concurrency: 8. Ran: 27s
+ * Average: 1308.44 MiB/s, 327.11 obj/s
+ * Reqs: Avg: 23.8ms, 50%: 23.1ms, 90%: 31.1ms, 99%: 39.9ms, Fastest: 11.1ms, Slowest: 63.1ms, StdDev: 5.5ms
+ * TTFB: Avg: 18ms, Best: 7ms, 25th: 14ms, Median: 17ms, 75th: 21ms, 90th: 25ms, 99th: 33ms, Worst: 57ms StdDev: 5ms
+
+Throughput, split into 27 x 1s:
+ * Fastest: 1393.0MiB/s, 348.26 obj/s
+ * 50% Median: 1311.9MiB/s, 327.96 obj/s
+ * Slowest: 1217.4MiB/s, 304.36 obj/s
+
+
+
+=== range4m-c1 | rd | 18:08:33
+
+Report: GET. Concurrency: 1. Ran: 27s
+ * Average: 84.04 MiB/s, 113.12 obj/s
+
+Request size 10B -> 10KiB . Requests: 509
+ * Reqs: Avg: 241.6KiB/s, 50%: 217.3KiB/s, 90%: 12.4KiB/s, 99%: 1478.6B/s, Fastest: 573.8KiB/s, Slowest: 42.3KiB/s 
+ * TTFB: Avg: 7ms, Best: 5ms, 25th: 6ms, Median: 7ms, 75th: 8ms, 90th: 8ms, 99th: 11ms, Worst: 15ms StdDev: 1ms
+
+Request size 10KiB -> 100KiB . Requests: 725
+ * Reqs: Avg: 8.5MiB/s, 50%: 8.0MiB/s, 90%: 1343.4KiB/s, 99%: 987.9KiB/s, Fastest: 16.9MiB/s, Slowest: 2.7MiB/s 
+ * TTFB: Avg: 7ms, Best: 5ms, 25th: 6ms, Median: 6ms, 75th: 7ms, 90th: 9ms, 99th: 13ms, Worst: 18ms StdDev: 2ms
+
+Request size 100KiB -> 1MiB . Requests: 1366
+ * Reqs: Avg: 50.8MiB/s, 50%: 44.6MiB/s, 90%: 4.5MiB/s, 99%: 2.7MiB/s, Fastest: 120.2MiB/s, Slowest: 12.1MiB/s 
+ * TTFB: Avg: 7ms, Best: 4ms, 25th: 6ms, Median: 7ms, 75th: 8ms, 90th: 9ms, 99th: 11ms, Worst: 18ms StdDev: 1ms
+
+Request size 1MiB -> 10MiB . Requests: 891
+ * Reqs: Avg: 161.4MiB/s, 50%: 153.0MiB/s, 90%: 26.3MiB/s, 99%: 20.3MiB/s, Fastest: 284.3MiB/s, Slowest: 67.6MiB/s 
+ * TTFB: Avg: 9ms, Best: 6ms, 25th: 8ms, Median: 9ms, 75th: 10ms, 90th: 10ms, 99th: 14ms, Worst: 18ms StdDev: 1ms
+
+Throughput, split into 27 x 1s:
+ * Fastest: 72.3MiB/s, 123.65 obj/s
+ * 50% Median: 74.3MiB/s, 112.93 obj/s
+ * Slowest: 88.9MiB/s, 100.00 obj/s
+
+
+
+=== put4k-c8 | rd | 18:09:59
+
+Report: PUT. Concurrency: 8. Ran: 28s
+ * Average: 0.10 MiB/s, 26.00 obj/s
+ * Reqs: Avg: 412.3ms, 50%: 391.5ms, 90%: 645.2ms, 99%: 1085.9ms, Fastest: 97.9ms, Slowest: 1653.9ms, StdDev: 193.4ms
+
+Throughput, split into 28 x 1s:
+ * Fastest: 159.9KiB/s, 39.97 obj/s
+ * 50% Median: 114.5KiB/s, 28.62 obj/s
+ * Slowest: 29.8KiB/s, 7.45 obj/s
+
+
+
+=== put4m-c1 | rd | 18:12:03
+
+Report: PUT. Concurrency: 1. Ran: 27s
+ * Average: 4.40 MiB/s, 1.10 obj/s
+ * Reqs: Avg: 920.5ms, 50%: 916.2ms, 90%: 1551.0ms, 99%: 1551.0ms, Fastest: 493.3ms, Slowest: 1652.7ms, StdDev: 344.9ms
+
+Throughput, split into 27 x 1s:
+ * Fastest: 6.7MiB/s, 1.68 obj/s
+ * 50% Median: 4.3MiB/s, 1.07 obj/s
+ * Slowest: 2.4MiB/s, 0.61 obj/s
+
+
+
+=== put4m-c16 | rd | 18:12:45
+
+Report: PUT. Concurrency: 16. Ran: 32s
+ * Average: 31.62 MiB/s, 7.91 obj/s
+ * Reqs: Avg: 2368.7ms, 50%: 2255.4ms, 90%: 4006.3ms, 99%: 5190.1ms, Fastest: 479.0ms, Slowest: 6603.7ms, StdDev: 1144.3ms
+
+Throughput, split into 32 x 1s:
+ * Fastest: 55.8MiB/s, 13.95 obj/s
+ * 50% Median: 31.1MiB/s, 7.77 obj/s
+ * Slowest: 1330.5KiB/s, 0.32 obj/s
+
+
+
+done 18:14:18

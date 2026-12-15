@@ -1,0 +1,18 @@
+job.batch/rustfs-failover-rd created
+pod/rustfs-failover-rd-hbfmh condition met
+old pod/node: rd-2-54df55b88-7sfjt rci-nrp-cpu-03.sdsu.edu
+move at 18:34:01
+deployment.apps/rd-2 patched
+old pod gone at 18:34:04
+new pod Ready at 18:34:35: rd-2-845649bbc-n5vxq rci-tide-cpu-04.sdsu.edu
+job.batch/rustfs-failover-rd condition met
+start 18:30:29
+Report: GET (851488 reqs). Ran Duration: 4m57s, starting 18:31:06 UTC
+ * Objects per request: 1. Size: 4096 bytes. Concurrency: 32.
+ * Average: 11.09 MiB/s, 2837.97 obj/s (297s)
+ * Reqs: Avg: 11.8ms, 50%: 10.3ms, 90%: 16.5ms, 99%: 32.4ms, Fastest: 1.3ms, Slowest: 5244.2ms, StdDev: 13.0ms
+ * TTFB: Avg: 12ms, Best: 1ms, 25th: 8ms, Median: 10ms, 75th: 13ms, 90th: 17ms, 99th: 32ms, Worst: 5.244s StdDev: 13ms
+ * Fastest: 13.0MiB/s, 3339.41 obj/s (1s, starting 18:32:36 UTC)
+ * 50% Median: 11.7MiB/s, 2993.86 obj/s (1s, starting 18:35:36 UTC)
+ * Slowest: 25.5KiB/s, 6.38 obj/s (1s, starting 18:34:04 UTC)
+end 18:38:16

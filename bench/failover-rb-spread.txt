@@ -1,0 +1,97 @@
+job.batch/rustfs-failover-rb-spread created
+pod/rustfs-failover-rb-spread-zcfmj condition met
+delete rb-spread-1 at 04:50:53
+pod "rb-spread-1" deleted from boettiger-lab namespace
+pod/rb-spread-1 condition met
+rb-spread-1 Ready again at 04:51:48
+job.batch/rustfs-failover-rb-spread condition met
+start 04:47:22
+Report: GET (289610 reqs). Ran Duration: 4m57s, starting 04:48:02 UTC
+ * Objects per request: 1. Size: 4096 bytes. Concurrency: 32.
+ * Average: 3.77 MiB/s, 965.58 obj/s (297s)
+ * Reqs: Avg: 37.4ms, 50%: 33.6ms, 90%: 55.6ms, 99%: 85.2ms, Fastest: 16.1ms, Slowest: 4858.6ms, StdDev: 24.2ms
+ * TTFB: Avg: 37ms, Best: 16ms, 25th: 27ms, Median: 34ms, 75th: 44ms, 90th: 56ms, 99th: 85ms, Worst: 4.859s StdDev: 24ms
+ * Fastest: 4.5MiB/s, 1143.05 obj/s (1s, starting 04:49:05 UTC)
+ * 50% Median: 4.2MiB/s, 1082.30 obj/s (1s, starting 04:48:25 UTC)
+ * Slowest: 338.8KiB/s, 84.70 obj/s (1s, starting 04:51:38 UTC)
+warp: <ERROR> The service is unavailable. Please retry. 
+warp: <ERROR> The service is unavailable. Please retry. 
+warp: <ERROR> The service is unavailable. Please retry. 
+warp: <ERROR> The service is unavailable. Please retry. 
+warp: <ERROR> The service is unavailable. Please retry. 
+warp: <ERROR> The service is unavailable. Please retry. 
+warp: <ERROR> The service is unavailable. Please retry. 
+warp: <ERROR> The service is unavailable. Please retry. 
+warp: <ERROR> The service is unavailable. Please retry. 
+warp: <ERROR> The service is unavailable. Please retry. 
+warp: <ERROR> The service is unavailable. Please retry. 
+warp: <ERROR> The service is unavailable. Please retry. 
+warp: <ERROR> The service is unavailable. Please retry. 
+warp: <ERROR> The service is unavailable. Please retry. 
+warp: <ERROR> The service is unavailable. Please retry. 
+warp: <ERROR> The service is unavailable. Please retry. 
+warp: <ERROR> The service is unavailable. Please retry. 
+warp: <ERROR> The service is unavailable. Please retry. 
+warp: <ERROR> The service is unavailable. Please retry. 
+warp: <ERROR> The service is unavailable. Please retry. 
+warp: <ERROR> The service is unavailable. Please retry. 
+warp: <ERROR> The service is unavailable. Please retry. 
+warp: <ERROR> The service is unavailable. Please retry. 
+warp: <ERROR> The service is unavailable. Please retry. 
+warp: <ERROR> The service is unavailable. Please retry. 
+warp: <ERROR> The service is unavailable. Please retry. 
+warp: <ERROR> The service is unavailable. Please retry. 
+warp: <ERROR> The service is unavailable. Please retry. 
+warp: <ERROR> The service is unavailable. Please retry. 
+warp: <ERROR> The service is unavailable. Please retry. 
+warp: <ERROR> The service is unavailable. Please retry. 
+warp: <ERROR> The service is unavailable. Please retry. 
+warp: <ERROR> The service is unavailable. Please retry. 
+warp: <ERROR> The service is unavailable. Please retry. 
+warp: <ERROR> The service is unavailable. Please retry. 
+warp: <ERROR> The service is unavailable. Please retry. 
+warp: <ERROR> The service is unavailable. Please retry. 
+warp: <ERROR> The service is unavailable. Please retry. 
+warp: <ERROR> The service is unavailable. Please retry. 
+warp: <ERROR> The service is unavailable. Please retry. 
+warp: <ERROR> The service is unavailable. Please retry. 
+warp: <ERROR> The service is unavailable. Please retry. 
+warp: <ERROR> The service is unavailable. Please retry. 
+warp: <ERROR> The service is unavailable. Please retry. 
+warp: <ERROR> The service is unavailable. Please retry. 
+warp: <ERROR> The service is unavailable. Please retry. 
+warp: <ERROR> The service is unavailable. Please retry. 
+warp: <ERROR> The service is unavailable. Please retry. 
+warp: <ERROR> The service is unavailable. Please retry. 
+warp: <ERROR> The service is unavailable. Please retry. 
+warp: <ERROR> The service is unavailable. Please retry. 
+warp: <ERROR> The service is unavailable. Please retry. 
+warp: <ERROR> The service is unavailable. Please retry. 
+warp: <ERROR> The service is unavailable. Please retry. 
+warp: <ERROR> The service is unavailable. Please retry. 
+warp: <ERROR> The service is unavailable. Please retry. 
+warp: <ERROR> The service is unavailable. Please retry. 
+warp: <ERROR> The service is unavailable. Please retry. 
+warp: <ERROR> The service is unavailable. Please retry. 
+warp: <ERROR> The service is unavailable. Please retry. 
+warp: <ERROR> The service is unavailable. Please retry. 
+warp: <ERROR> The service is unavailable. Please retry. 
+warp: <ERROR> The service is unavailable. Please retry. 
+warp: <ERROR> The service is unavailable. Please retry. 
+warp: <ERROR> The service is unavailable. Please retry. 
+warp: <ERROR> The service is unavailable. Please retry. 
+warp: <ERROR> The service is unavailable. Please retry. 
+warp: <ERROR> The service is unavailable. Please retry. 
+warp: <ERROR> The service is unavailable. Please retry. 
+warp: <ERROR> The service is unavailable. Please retry. 
+warp: <ERROR> The service is unavailable. Please retry. 
+warp: <ERROR> The service is unavailable. Please retry. 
+warp: <ERROR> The service is unavailable. Please retry. 
+warp: <ERROR> The service is unavailable. Please retry. 
+warp: <ERROR> The service is unavailable. Please retry. 
+warp: <ERROR> The service is unavailable. Please retry. 
+warp: <ERROR> The service is unavailable. Please retry. 
+warp: <ERROR> The service is unavailable. Please retry. 
+warp: <ERROR> The service is unavailable. Please retry. 
+warp: <ERROR> The service is unavailable. Please retry. 
+end 04:56:07

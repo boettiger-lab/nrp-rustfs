@@ -1,0 +1,17 @@
+job.batch/rustfs-failover-rb-site created
+pod/rustfs-failover-rb-site-f9r7q condition met
+delete rb-site-1 at 04:43:27
+pod "rb-site-1" deleted from boettiger-lab namespace
+pod/rb-site-1 condition met
+rb-site-1 Ready again at 04:44:00
+job.batch/rustfs-failover-rb-site condition met
+start 04:39:56
+Report: GET (435109 reqs). Ran Duration: 4m57s, starting 04:40:29 UTC
+ * Objects per request: 1. Size: 4096 bytes. Concurrency: 32.
+ * Average: 5.66 MiB/s, 1450.09 obj/s (297s)
+ * Reqs: Avg: 22.5ms, 50%: 18.7ms, 90%: 41.2ms, 99%: 68.7ms, Fastest: 2.0ms, Slowest: 4564.6ms, StdDev: 19.0ms
+ * TTFB: Avg: 23ms, Best: 2ms, 25th: 13ms, Median: 19ms, 75th: 28ms, 90th: 41ms, 99th: 69ms, Worst: 4.565s StdDev: 19ms
+ * Fastest: 7.4MiB/s, 1888.19 obj/s (1s, starting 04:41:09 UTC)
+ * 50% Median: 5.8MiB/s, 1490.54 obj/s (1s, starting 04:44:33 UTC)
+ * Slowest: 1174.8KiB/s, 293.70 obj/s (1s, starting 04:43:55 UTC)
+end 04:47:07

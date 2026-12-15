@@ -1,0 +1,62 @@
+# Failure test for nrp-rustfs#4: a steady 4 KiB read load against one server
+# while one of its pods is deleted (gracefully) part-way through. warp's summary
+# counts the errors; bench/run-failover.sh records when the pod went and came back.
+#
+# TARGET is set by run-failover.sh. Run after rustfs-bench has finished.
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: rustfs-failover-TARGET
+  namespace: boettiger-lab
+spec:
+  backoffLimit: 0
+  ttlSecondsAfterFinished: 86400
+  template:
+    metadata:
+      labels: {app: rustfs-bench-client}
+    spec:
+      restartPolicy: Never
+      affinity:
+        nodeAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+            nodeSelectorTerms:
+            - matchExpressions:
+              - {key: topology.kubernetes.io/zone, operator: In, values: [ZONE]}
+              - {key: feature.node.kubernetes.io/pci-10de.present, operator: NotIn, values: ["true"]}
+        podAntiAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+          - labelSelector:
+              matchLabels: {app.kubernetes.io/part-of: rustfs-bench}
+            topologyKey: kubernetes.io/hostname
+      initContainers:
+      - name: warp
+        image: minio/warp:v1.3.1@sha256:72ae1b02216b51bd102b73a6923b597c092a5acc7a655c936c2f31bee897a7c5
+        command: ["/bin/sh", "-c", "cp /warp /tools/warp"]
+        volumeMounts: [{name: tools, mountPath: /tools}]
+        resources:
+          requests: {cpu: 100m, memory: 64Mi}
+          limits: {cpu: 100m, memory: 64Mi}
+      containers:
+      - name: bench
+        image: alpine:3.22
+        command: ["/bin/sh", "-c"]
+        args:
+        - |
+          echo "start $(date -u +%H:%M:%S)"
+          /tools/warp get --host TARGET.boettiger-lab.svc.cluster.local:80 \
+            --access-key "$AK" --secret-key "$SK" --region us-east-1 --bucket bench-failover \
+            --obj.size 4KiB --objects 1000 --concurrent 32 --duration 300s --analyze.dur 5s --analyze.v 2>&1 \
+            | grep -v -E '^\s*$|Throughput, split'
+          echo "end $(date -u +%H:%M:%S)"
+        env:
+        - name: AK
+          valueFrom: {secretKeyRef: {name: rustfs-bench-credentials, key: RUSTFS_ACCESS_KEY}}
+        - name: SK
+          valueFrom: {secretKeyRef: {name: rustfs-bench-credentials, key: RUSTFS_SECRET_KEY}}
+        volumeMounts: [{name: tools, mountPath: /tools}]
+        resources:
+          requests: {cpu: "4", memory: 2Gi}
+          limits: {cpu: "4", memory: 2Gi}
+      volumes:
+      - name: tools
+        emptyDir: {}
